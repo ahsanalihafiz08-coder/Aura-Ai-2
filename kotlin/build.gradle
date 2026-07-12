@@ -1,0 +1,28 @@
+// Root-level Build Gradle file for Aura AI Studio (Android Studio project)
+buildscript {
+    ext {
+        kotlin_version = '1.9.22'
+        compose_version = '1.5.4'
+        firebase_version = '4.3.15'
+    }
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.2.2'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        classpath "com.google.gms:google-services:$firebase_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

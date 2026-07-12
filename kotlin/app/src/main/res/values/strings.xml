@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aura AI Studio</string>
+    <string name="title_dashboard">Aura Dashboard</string>
+    <string name="title_ai_chat">Aura AI Chat</string>
+    <string name="title_crm">Aura CRM Pipeline</string>
+    <string name="title_voice_agent">Aura Outbound Call</string>
+    <string name="title_subscription">Subscriptions &amp; Billing</string>
+</resources>

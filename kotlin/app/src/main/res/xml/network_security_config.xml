@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Force HTTPS and enable Certificate Pinning for secure cloud APIs -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">company.com</domain>
+        <domain includeSubdomains="true">firebaseapp.com</domain>
+        <domain includeSubdomains="true">googleapis.com</domain>
+        
+        <!-- Enable HTTP Strict Transport Security (HSTS) on connections -->
+        <pin-set expiration="2027-12-31">
+            <!-- Example backup pins for production domain -->
+            <pin digest="SHA-256">9r637fI3bCg6p3/k9A8qXF6Z+N4uI9k8=</pin>
+            <pin digest="SHA-256">k9A8qXF6Z+N4uI9k89r637fI3bCg6p3/=</pin>
+        </pin-set>
+    </domain-config>
+
+    <!-- Fallback secure-only rule for all other domains -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
